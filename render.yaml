@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: clanker-telegram-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python clanker_bot_env.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: CLANKER_API_URL
+        value: https://api.clanker.world
+      - key: MONITOR_INTERVAL
+        value: 30
+      - key: RISK_THRESHOLD
+        value: 60
+      - key: MIN_CREATOR_BALANCE
+        value: 0.1
+      - key: MIN_CREATOR_TXS
+        value: 5
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    autoDeploy: true
